@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>About Us | Design Shere</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600&display=swap');
+
+/* Theme Colors */
+:root {
+    --primary-color: #1abc9c;
+    --primary-dark: #16a085;
+    --secondary-color: #ffffff;
+    --text-color: #333;
+    --bg-color: #f5f7fa;
+}
+
+/* Body */
+body {
+    font-family: 'Montserrat', Arial, sans-serif;
+    margin:0;
+    padding:0;
+    color:var(--text-color);
+    background:var(--bg-color);
+}
+
+/* Header */
+header {
+    background:var(--secondary-color);
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:20px 40px;
+    box-shadow:0 2px 10px rgba(0,0,0,0.1);
+    position:sticky;
+    top:0;
+    z-index:1000;
+}
+.logo { font-size:24px; font-weight:bold; color:#2c3e50; }
+nav ul { display:flex; list-style:none; margin:0; padding:0; gap:30px; }
+nav ul li a { text-decoration:none; color:#333; font-weight:500; transition:0.3s; }
+nav ul li a:hover { color:var(--primary-color); }
+.header-buttons { display:flex; gap:15px; }
+.header-buttons button {
+    padding:8px 18px;
+    border-radius:5px;
+    font-weight:bold;
+    cursor:pointer;
+    transition:0.3s;
+}
+.signin-btn { background:var(--primary-color); color:white; border:none; }
+.signin-btn:hover { background:var(--primary-dark); }
+.quote-btn { background:white; color:var(--primary-color); border:1px solid var(--primary-color); }
+.quote-btn:hover { background:var(--primary-color); color:white; }
+
+/* Sections */
+section { padding:60px 40px; }
+.about, .mission-section, .team-section { background:white; border-radius:12px; box-shadow:0 4px 20px rgba(0,0,0,0.05); margin-bottom:40px; }
+
+/* About Section */
+.about { display:flex; flex-wrap:wrap; gap:50px; align-items:center; justify-content:flex-start; }
+.about-text { flex:1; }
+.about-text h2 { font-size:36px; margin-bottom:20px; color:#2c3e50; }
+.about-text p { font-size:18px; line-height:1.6; color:#555; }
+.about-text ul { list-style:none; padding:0; margin-top:20px; }
+.about-text ul li { margin-bottom:10px; font-weight:bold; }
+.about img { flex:1; max-width:500px; border-radius:12px; }
+
+/* Mission & Vision Section */
+.mission-section { padding:50px 20px; text-align:center; }
+.mission-section h2 { font-size:32px; margin-bottom:30px; color:#2c3e50; }
+.mission-section p { font-size:18px; max-width:700px; margin:10px auto; line-height:1.6; color:#555; }
+
+/* Meet Our Team Section */
+.team-section { padding:50px 20px; text-align: center; background: #f9f9f9; }
+.team-section h2 { font-size:36px; margin-bottom: 30px; color: #2c3e50; }
+.team-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 25px; justify-items: center; }
+.team-card {
+    background: #fff;
+    border-radius: 12px;
+    padding: 15px;
+    text-align: center;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    transition: transform 0.3s, box-shadow 0.3s;
+    width: 100%;
+    max-width: 220px;
+}
+.team-card img {
+    width: 120px;
+    height: 120px;
+    object-fit: cover;
+    border-radius: 50%;
+    margin-bottom: 10px;
+    transition: transform 0.3s;
+}
+.team-card h3 { margin: 10px 0 5px; font-size: 18px; color: #34495e; }
+.team-card p { font-size: 14px; color: #7f8c8d; }
+.team-card:hover { transform: translateY(-8px); box-shadow: 0 10px 25px rgba(0,0,0,0.15); }
+.team-card:hover img { transform: scale(1.05); }
+
+/* Footer */
+.footer { background:#222; color:white; padding:60px 40px; border-radius:12px; }
+.footer select { background:var(--primary-color); color:white; }
+
+/* Responsive */
+@media(max-width:768px){
+    .about { flex-direction:column-reverse; text-align:center; }
+    .about img { margin:0 auto; }
+    .team-section h2, .mission-section h2 { font-size:28px; }
+    .team-card img { width: 100px; height: 100px; }
+}
+</style>
+</head>
+<body>
+
+<!-- Header -->
+<header>
+    <div class="logo">Design Shere</div>
+    <nav>
+        <ul>
+            <li><a href="index.html">Home</a></li>
+         <li><a href="booking.html">Booking</a></li>
+        </ul>
+    </nav>
+</header>
+
+<!-- About Section -->
+<section class="about">
+    <div class="about-text">
+        <h2>About Design Shere</h2>
+        <p>Design Shere is a professional interior designing studio with 5+ years of experience creating modern, elegant, and functional spaces. Our mission is to transform every home and office into a place of comfort, beauty, and style. We specialize in residential, commercial, and office interiors, delivering customized solutions for each client.</p>
+        <ul>
+            <li>✔ Experienced & Creative Designers</li>
+            <li>✔ Modern & Luxury Interior Solutions</li>
+            <li>✔ Focus on Functionality & Style</li>
+            <li>✔ Customer Satisfaction Guaranteed</li>
+        </ul>
+    </div>
+    <div>
+        <img src="https://images.pexels.com/photos/3184292/pexels-photo-3184292.jpeg" alt="Designer Team">
+    </div>
+</section>
+
+<!-- Mission & Vision Section -->
+<section class="mission-section">
+    <h2>Our Mission & Vision</h2>
+    <p><strong>Mission:</strong> To deliver exceptional interior designs that combine beauty, functionality, and sustainability.</p>
+    <p><strong>Vision:</strong> To become the leading interior design brand known for innovation, style, and customer satisfaction.</p>
+</section>
+
+<!-- Meet Our Team Section -->
+<section class="team-section">
+    <h2>Meet Our Team</h2>
+    <div class="team-grid">
+        <div class="team-card">
+            <img src="https://images.pexels.com/photos/220453/pexels-photo-220453.jpeg" alt="Team Member 1">
+            <h3>Ali Khan</h3>
+            <p>Lead Designer</p>
+        </div>
+        <div class="team-card">
+            <img src="https://images.pexels.com/photos/415829/pexels-photo-415829.jpeg" alt="Team Member 2">
+            <h3>Sara Ahmed</h3>
+            <p>Project Manager</p>
+        </div>
+        <div class="team-card">
+            <img src="https://images.pexels.com/photos/774909/pexels-photo-774909.jpeg" alt="Team Member 3">
+            <h3>Usman Tariq</h3>
+            <p>Interior Specialist</p>
+        </div>
+        <div class="team-card">
+            <img src="https://images.pexels.com/photos/1130626/pexels-photo-1130626.jpeg" alt="Team Member 4">
+            <h3>Fatima Noor</h3>
+            <p>Architect</p>
+        </div>
+    </div>
+</section>
+
+<!-- Footer -->
+<div class="footer">
+    <div style="display:flex; flex-wrap:wrap; gap:40px; justify-content:space-between;">
+        <div style="flex:1; min-width:200px;">
+            <h3>Company</h3>
+            <ul>
+                <li>About Us</li>
+                <li>Careers</li>
+                <li>Privacy & Notice</li>
+                <li>Terms</li>
+                <li>Cookie Policy</li>
+                <li>Mobile Apps</li>
+            </ul>
+        </div>
+        <div style="flex:1; min-width:200px;">
+            <h3>Business Services</h3>
+            <ul>
+                <li>For Professionals</li>
+                <li>Houzz vs. Houzz Pro</li>
+                <li>Pro Advertising Reviews</li>
+                <li>3D Floor Planner</li>
+                <li>For Brands</li>
+            </ul>
+        </div>
+        <div style="flex:1; min-width:200px;">
+            <h3>Get Help</h3>
+            <ul>
+                <li>Your Orders</li>
+                <li>Shipping & Delivery</li>
+                <li>Return Policy</li>
+                <li>Support</li>
+                <li>Contact</li>
+                <li>Sign In</li>
+            </ul>
+        </div>
+        <div style="flex:1; min-width:150px;">
+            <h3>Select Country</h3>
+            <select>
+                <option>United States</option>
+                <option>Canada</option>
+                <option>United Kingdom</option>
+                <option>Australia</option>
+            </select>
+        </div>
+    </div>
+    <div style="text-align:center; margin-top:40px; font-size:14px; color:#aaa;">
+        © 2025 Design Shere. All Rights Reserved.
+    </div>
+</div>
+
+</body>
+</html>

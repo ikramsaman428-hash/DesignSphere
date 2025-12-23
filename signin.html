@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Design Shere - Sign Up</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600&display=swap');
+
+:root {
+    --primary:#1abc9c;
+    --primary-dark:#16a085;
+    --error:#e74c3c;
+}
+
+*{box-sizing:border-box;}
+
+body{
+    margin:0;
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-family:'Montserrat',sans-serif;
+    background:url('https://images.pexels.com/photos/1571460/pexels-photo-1571460.jpeg') center/cover no-repeat;
+    position:relative;
+}
+
+body::before{
+    content:"";
+    position:absolute;
+    inset:0;
+    background:rgba(255,255,255,0.15);
+}
+
+.signup-box{
+    position:relative;
+    background:#fff;
+    width:100%;
+    max-width:450px;
+    padding:45px 40px;
+    border-radius:16px;
+    box-shadow:0 10px 30px rgba(0,0,0,0.15);
+}
+
+.signup-box h2{
+    text-align:center;
+    margin-bottom:25px;
+}
+
+.signup-box input{
+    width:100%;
+    padding:13px;
+    margin:8px 0;
+    border-radius:10px;
+    border:1px solid #ccc;
+    font-size:14px;
+}
+
+.signup-box input:focus{
+    border-color:var(--primary);
+    outline:none;
+}
+
+.error{
+    color:var(--error);
+    font-size:13px;
+    display:none;
+    margin-bottom:6px;
+}
+
+.captcha{
+    display:flex;
+    align-items:center;
+    gap:8px;
+    margin:12px 0;
+    font-size:14px;
+}
+
+.signup-box button{
+    width:100%;
+    padding:14px;
+    border:none;
+    border-radius:12px;
+    background:var(--primary);
+    color:#fff;
+    font-size:16px;
+    font-weight:600;
+    cursor:pointer;
+}
+
+.signup-box button:hover{
+    background:var(--primary-dark);
+}
+
+.login-link{
+    text-align:center;
+    margin-top:15px;
+    font-size:14px;
+}
+
+.login-link a{
+    color:var(--primary);
+    text-decoration:none;
+}
+</style>
+</head>
+
+<body>
+
+<div class="signup-box">
+    <h2>Create Account</h2>
+
+    <form onsubmit="signup(event)" autocomplete="off">
+
+        <input type="text" id="name" placeholder="Full Name" required>
+
+        <input type="text" id="username" placeholder="Username" required oninput="validateUsername()">
+        <div class="error" id="userError">Username "admin" is not allowed</div>
+
+        <input type="email" id="email" placeholder="Email Address" required>
+
+        <input type="tel" id="phone" placeholder="Phone Number" required>
+
+        <input type="password" id="password" placeholder="Password" required>
+
+        <input type="password" id="confirmPassword" placeholder="Confirm Password" required>
+        <div class="error" id="passError">Passwords do not match</div>
+
+        <div class="captcha">
+            <input type="checkbox" id="robot">
+            <label for="robot">I'm not a robot</label>
+        </div>
+
+        <button type="submit">Sign Up</button>
+    </form>
+
+    <div class="login-link">
+        Already have an account? <a href="login.html">Login</a>
+    </div>
+</div>
+
+<script>
+function validateUsername(){
+    const username = document.getElementById("username").value.toLowerCase();
+    const error = document.getElementById("userError");
+
+    if(username === "admin"){
+        error.style.display = "block";
+        return false;
+    }else{
+        error.style.display = "none";
+        return true;
+    }
+}
+
+function signup(e){
+    e.preventDefault();
+
+    const pass = document.getElementById("password").value;
+    const cpass = document.getElementById("confirmPassword").value;
+    const passError = document.getElementById("passError");
+    const robot = document.getElementById("robot").checked;
+
+    if(!validateUsername()) return;
+
+    if(pass !== cpass){
+        passError.style.display = "block";
+        return;
+    }else{
+        passError.style.display = "none";
+    }
+
+    if(!robot){
+        alert("Please confirm you are not a robot!");
+        return;
+    }
+
+    alert("Signup Successful!");
+    window.location.href = "login.html";
+}
+</script>
+
+</body>
+</html>

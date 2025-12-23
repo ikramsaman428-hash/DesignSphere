@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Design Sphere - Home</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600&display=swap');
+
+/* Theme Colors */
+:root {
+    --primary-color: #1abc9c;
+    --primary-dark: #16a085;
+    --secondary-color: #ffffff;
+    --text-color: #333;
+    --bg-color: #f5f7fa;
+}
+
+/* Body */
+body { font-family: 'Montserrat', Arial, sans-serif; margin:0; padding:0; color:var(--text-color); background:var(--bg-color); }
+
+/* Header */
+header { background:var(--secondary-color); display:flex; align-items:center; justify-content:space-between; padding:20px 40px; box-shadow:0 2px 10px rgba(0,0,0,0.1); position:sticky; top:0; z-index:1000; }
+.logo { font-size:24px; font-weight:bold; color:#2c3e50; }
+nav ul { display:flex; list-style:none; margin:0; padding:0; gap:30px; }
+nav ul li a { text-decoration:none; color:#333; font-weight:500; transition:0.3s; }
+nav ul li a:hover { color:var(--primary-color); }
+
+.header-buttons { display:flex; gap:15px; }
+.header-buttons button { padding:8px 18px; border-radius:5px; font-weight:bold; cursor:pointer; transition:0.3s; }
+.signin-btn { background:var(--primary-color); color:white; border:none; }
+.signin-btn:hover { background:var(--primary-dark); }
+.quote-btn { background:white; color:var(--primary-color); border:1px solid var(--primary-color); }
+.quote-btn:hover { background:var(--primary-color); color:white; }
+
+/* Sections */
+section { padding:60px 40px; }
+.about, .services-section, .projects, .testimonials, .contact { background:white; border-radius:12px; box-shadow:0 4px 20px rgba(0,0,0,0.05); margin-bottom:40px; }
+.about img, .content-item img { border-radius:12px; width:100%; }
+
+/* About Section */
+.about { display:flex; flex-wrap:wrap; gap:50px; align-items:center; justify-content:flex-start; }
+.about-text { flex:1; }
+.about-text p { font-size:18px; line-height:1.6; color:#555; }
+.about-text ul { list-style:none; padding:0; margin-top:20px; }
+.about-text ul li { margin-bottom:10px; font-weight:bold; }
+.about img { flex:1; max-width:1000px; }
+
+/* Professional Services Section */
+.services-section { display:flex; gap:40px; padding:60px 40px; margin-top:0; } 
+.services-nav { flex:0 0 220px; position:sticky; top:80px; background:#f8f8f8; padding:20px; border-radius:12px; box-shadow:0 4px 12px rgba(0,0,0,0.05); }
+.services-nav h2 { margin-bottom:20px; font-size:24px; color:#2c3e50; }
+.services-nav ul { list-style:none; padding:0; margin:0; display:flex; flex-direction:column; gap:15px; }
+.services-nav .nav-item { padding:12px 15px; display:flex; align-items:center; gap:10px; font-weight:500; cursor:pointer; border-radius:8px; transition:0.3s; background:#fff; box-shadow:0 3px 8px rgba(0,0,0,0.05); }
+.services-nav .nav-item:hover { background:var(--primary-color); color:white; }
+.services-nav .nav-item.active { background:var(--primary-color); color:white; box-shadow:0 5px 15px rgba(0,0,0,0.15); }
+.services-nav .nav-item img { width:30px; height:30px; border-radius:5px; object-fit:cover; }
+
+.services-content { flex:2; display:flex; flex-direction:column; gap:25px; }
+.services-content .content-item { display:none; padding:25px; background:linear-gradient(135deg, #ffffff, #e0f7f1); border-radius:12px; box-shadow:0 4px 15px rgba(0,0,0,0.05); transition:0.3s; }
+.services-content .content-item h3 { margin-bottom:12px; color:#2c3e50; font-size:22px; }
+.services-content .content-item p { color:#555; line-height:1.6; }
+
+/* Ads Section - Updated Theme */
+.ads-section { flex:1; position:relative; height:550px; overflow:hidden; }
+.ad-card {
+    background: linear-gradient(135deg, var(--primary-color), var(--primary-dark));
+    color: white;
+    padding:20px;
+    border-radius:12px;
+    box-shadow:0 5px 15px rgba(0,0,0,0.2);
+    margin-bottom:20px;
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+.ad-card h4 { margin-bottom:10px; font-size:18px; }
+.ad-card p { font-size:14px; line-height:1.5; }
+.ad-card a {
+    display:inline-block;
+    margin-top:10px;
+    padding:8px 15px;
+    background:white;
+    color:var(--primary-color);
+    border-radius:8px;
+    text-decoration:none;
+    font-weight:bold;
+    transition:0.3s;
+}
+.ad-card a:hover {
+    transform:scale(1.05);
+    color:var(--primary-dark);
+}
+
+/* Hero Section */
+.hero { background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)), url('images/homepg2.webp') center/cover no-repeat; height:90vh; display:flex; flex-direction:column; justify-content:center; align-items:flex-start; padding:40px; color:white; background-size:cover; }
+.hero h1 { font-size:50px; max-width:600px; margin:0; }
+.hero p { font-size:20px; max-width:500px; margin:20px 0; }
+.btn { padding:12px 30px; margin-right:10px; border:none; border-radius:5px; font-size:16px; cursor:pointer; background:var(--primary-color); color:white; transition:0.3s; }
+.btn:hover { background:var(--primary-dark); }
+
+/* Projects, Testimonials, Contact */
+.projects, .testimonials, .contact { display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:25px; }
+.card { background:linear-gradient(135deg, #ffffff, #e0f7f1); color:var(--text-color); padding:30px; border-radius:15px; box-shadow:0 5px 15px rgba(0,0,0,0.1); transition:0.3s; text-align:center; }
+.card:hover { transform:translateY(-5px); box-shadow:0 8px 20px rgba(0,0,0,0.15); }
+.testimonials .card { font-style:italic; background:#fff; }
+.contact .card { display:flex; flex-direction:column; align-items:center; justify-content:center; font-size:16px; }
+
+/* Footer */
+.footer { background:#222; color:white; padding:60px 40px; border-radius:12px; }
+.footer select { background:var(--primary-color); color:white; }
+
+/* Responsive */
+@media (max-width:1024px) { .services-section { flex-direction:column; } .services-nav { position:relative; top:0; margin-bottom:20px; } .ads-section { position:relative; top:0; margin-top:20px; } }
+@media (max-width:768px) { .about { flex-direction:column-reverse; text-align:center; } .about img { margin:0 auto; } }
+</style>
+</head>
+<body>
+
+<!-- Header -->
+<header>
+    <div class="logo">Design Sphere</div>
+    <nav>
+        <ul>
+            <li><a href="about.html">About</a></li>
+            <li><a href="project.html">Projects</a></li>
+            <li><a href="contacts.html">Contact</a></li>
+        </ul>
+    </nav>
+    <!-- Search Bar Added Here -->
+    <div style="margin-right:15px;">
+        <input type="text" placeholder="Search..." style="padding:6px 12px; border-radius:5px; border:1px solid #ccc; outline:none; font-size:14px;">
+    </div>
+
+    <div class="header-buttons">
+        <a href="signin.html"><button class="signin-btn">Sign In</button></a>
+         <a href="admin panel.html"><button class="quote-btn">Admin panel</button></a>
+    </div>
+</header>
+
+<!-- Our Services Section with Ads -->
+<section id="services" class="services-section">
+    <div class="services-nav">
+        <h2>Our Services</h2>
+        <ul>
+           <li class="nav-item">
+    <a href="bedroom.html">
+        <img src="images/bedroom (68).jpg" alt="">Bedroom Interior
+    </a>
+</li>
+
+            <li class="nav-item">
+               <a href="livingroom.html">
+                <img src="images/li55.jpg" alt="">Livingroom Interior</li>
+            </a>
+        </li>
+
+            <li class="nav-item">
+                <a href="guestroom.html">
+                <img src="images/guest56.jpg" alt="">Guestroom Interior</li>
+                </a>
+            </li>
+
+            <li class="nav-item">
+                <a href="kids room.html">
+                <img src="images/kid32.jpg" alt="">Kidsroom Interior</li>
+                </a>
+            </li>
+                <li class="nav-item active">
+                    <a href="tv lounge.html">
+                    <img src="images/tv8.jpg" alt="">Tv lounge Interior</li>
+                    </a>
+                </li>
+
+                    <li class="nav-item active">
+                        <a href="kitchen.html">
+                            <img src="images/kn77.webp" alt="">Kitchen Interior</li>
+                        </a>
+                    </li>
+
+                            <li class="nav-item active">
+                                <a href="bathroom.html">
+                                <img src="images/bath39.jpg" alt="">Bathroom Interior</li>
+                                </a>
+                            </li>
+        </ul>
+    </div>
+
+    <div class="services-content">
+        <div class="content-item card">
+            <img src="images/bedroom (68).jpg" alt="Bedroom Interior">
+            <h3>Bedroom Interior</h3>
+            <p>Designing comfortable and stylish homes tailored to your lifestyle with modern aesthetics and functional layouts.</p>
+        </div>
+        <div class="content-item card">
+            <img src="images/li55.jpg" alt="Livingroom Interior">
+            <h3>Livingroom Interior</h3>
+            <p>Creating modern and functional workspaces to enhance productivity, brand identity, and employee well-being.</p>
+        </div>
+        <div class="content-item card">
+            <img src="images/guest56.jpg" alt="Guestroom Interior">
+            <h3>Guestroom Interior</h3>
+            <p>Professional layouts and decor for corporate offices that balance style, efficiency, and comfort.</p>
+        </div>
+        <div class="content-item card">
+            <img src="images/kid32.jpg" alt="Kidsroom Interior">
+            <h3>Kidsroom Interior</h3>
+            <p>Transforming existing spaces with innovative design solutions, maximizing space utilization and modern appeal.</p>
+        </div>
+         <div class="content-item card">
+            <img src="images/tv8.jpg" alt="Tv Lounge Interior">
+            <h3>TV Lounge Interior</h3>
+            <p>Transforming existing spaces with innovative design solutions, maximizing space utilization and modern appeal.</p>
+        </div>
+         <div class="content-item card">
+            <img src="images/kn77.webp" alt="Kitchen Interior">
+            <h3>Kitchen Interior</h3>
+            <p>Transforming existing spaces with innovative design solutions, maximizing space utilization and modern appeal.</p>
+        </div>
+         <div class="content-item card">
+            <img src="images/bath39.jpg" alt="Bathroom Interior">
+            <h3>Bathroom Interior</h3>
+            <p>Transforming existing spaces with innovative design solutions, maximizing space utilization and modern appeal.</p>
+        </div>
+    </div>
+
+    <!-- Ads Section -->
+    <aside class="ads-section">
+        <div class="ad-card">
+            <h4>Premium Furniture Sale</h4>
+            <p>Upgrade your interiors with our luxury furniture collection. Limited time offer!</p>
+            <a href="#">Shop Now →</a>
+        </div>
+        <div class="ad-card">
+            <h4>Home Decor Tips</h4>
+            <p>Get free expert advice on styling your living space like a pro.</p>
+            <a href="#">Read More →</a>
+        </div>
+        <div class="ad-card">
+            <h4>Interior Workshop</h4>
+            <p>Join our online workshop and learn design tricks from top designers.</p>
+            <a href="#">Join Now →</a>
+        </div>
+        <div class="ad-card">
+            <h4>Custom Lighting Solutions</h4>
+            <p>Enhance ambiance with our modern lighting designs.</p>
+            <a href="#">Explore →</a>
+        </div>
+    </aside>
+</section>
+
+<!-- Hero Section -->
+<div class="hero" id="hero">
+    <h1>Transform Your Space Into Modern Luxury</h1>
+    <p>We create stylish, functional and beautifully designed interiors for homes and offices.</p>
+    
+</div>
+
+<!-- About Section -->
+<section id="about" class="about">
+    <div class="about.html">
+        <h2>About Us</h2>
+        <p>We are a professional interior designing studio with 5+ years of experience creating modern, elegant, and functional spaces. Our mission is to transform every home and office into a place of comfort, beauty, and style.</p>
+        <ul>
+            <li>✔ Creative & Experienced Designers</li>
+            <li>✔ Modern & Luxury Interior Solutions</li>
+        </ul>
+    </div>
+    <div>
+        <img src="https://images.pexels.com/photos/3184292/pexels-photo-3184292.jpeg" alt="Designer">
+    </div>
+</section>
+
+<!-- Projects Section -->
+<section id="projects">
+    <h2>Recent Projects</h2>
+    <div class="project.html">
+        <div class="card section-card">
+            <h3>Modern Bedroom - Lahore</h3>
+            <p>Minimalist design with cozy ambiance and functional layout.</p>
+        </div>
+        <div class="card section-card">
+            <h3>Luxury Kitchen - Islamabad</h3>
+            <p>Modern kitchen with high-end finishes and storage solutions.</p>
+        </div>
+        <div class="card section-card">
+            <h3>Office Interior - Karachi</h3>
+            <p>Creative workspace for productivity and professional look.</p>
+        </div>
+    </div>
+</section>
+
+<!-- Testimonials Section -->
+<section>
+    <h2>Client Reviews</h2>
+    <div class="testimonials">
+        <div class="card">"Very professional and delivered exactly what we wanted!" – Ayesha</div>
+        <div class="card">"Amazing designs, quick delivery and affordable!" – Zain</div>
+        <div class="card">"Highly recommended for home renovation projects." – Mariam</div>
+    </div>
+</section>
+
+<!-- Contact Section -->
+<section id="contact">
+    <h2>Book Your Free Consultation</h2>
+    <p style="text-align:center; font-size:18px; margin-bottom:30px;">Ready to transform your home? Contact us today!</p>
+    <div class="contacts.html">
+        <div class="card">📱 WhatsApp: 0347-6262311</div>
+        <div class="card">📞 Call Now: 0306-4056157</div>
+        <div class="card">✉ Email: designsphere234@gmail.com</div>
+    </div>
+</section>
+
+<!-- Footer -->
+<div class="footer">
+    <div style="display:flex; flex-wrap:wrap; gap:40px; justify-content:space-between;">
+        <div style="flex:1; min-width:200px;">
+            <h3>Company</h3>
+            <ul>
+                <li>About Us</li>
+                <li>Careers</li>
+                <li>Privacy & Notice</li>
+                <li>Terms</li>
+                <li>Cookie Policy</li>
+                <li>Mobile Apps</li>
+            </ul>
+        </div>
+        <div style="flex:1; min-width:200px;">
+            <h3>Business Services</h3>
+            <ul>
+                <li>For Professionals</li>
+                <li>Houzz vs. Houzz Pro</li>
+                <li>Pro Advertising Reviews</li>
+                <li>3D Floor Planner</li>
+                <li>For Brands</li>
+            </ul>
+        </div>
+        <div style="flex:1; min-width:200px;">
+            <h3>Get Help</h3>
+            <ul>
+                <li>Your Orders</li>
+                <li>Shipping & Delivery</li>
+                <li>Return Policy</li>
+                <li>Support</li>
+                <li>Contact</li>
+                <li>Sign In</li>
+            </ul>
+        </div>
+        <div style="flex:1; min-width:150px;">
+            <h3>Select Country</h3>
+            <select>
+                <option>United States</option>
+                <option>Canada</option>
+                <option>United Kingdom</option>
+                <option>Australia</option>
+            </select>
+        </div>
+    </div>
+    <div style="text-align:center; margin-top:40px; font-size:14px; color:#aaa;">
+        © 2025 Design Shere. All Rights Reserved.
+    </div>
+</div>
+
+<script>
+// Service Tab Functionality
+const serviceItems = document.querySelectorAll('.services-nav .nav-item');
+const serviceContents = document.querySelectorAll('.services-content .content-item');
+
+serviceItems.forEach((item, index) => {
+    item.addEventListener('click', () => {
+        serviceItems.forEach(i => i.classList.remove('active'));
+        item.classList.add('active');
+        serviceContents.forEach(c => c.style.display = 'none');
+        serviceContents[index].style.display = 'block';
+        serviceContents[index].scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+});
+
+// Activate first service by default
+serviceItems[0].classList.add('active');
+serviceContents[0].style.display = 'block';
+
+// Ads Vertical Scroll
+const adsContainer = document.querySelector('.ads-section');
+const adsList = Array.from(document.querySelectorAll('.ad-card'));
+let adIndex = 0;
+
+function scrollAds() {
+    adIndex = (adIndex + 1) % adsList.length;
+    const offset = adIndex * (adsList[0].offsetHeight + 20);
+    adsContainer.scrollTo({ top: offset, behavior: 'smooth' });
+}
+
+setInterval(scrollAds, 3000);
+</script>
+
+</body>
+</html>

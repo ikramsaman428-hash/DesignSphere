@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Book Consultation | Design Sphere</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600&display=swap" rel="stylesheet">
+
+<style>
+:root{
+    --primary:#1abc9c;
+    --dark:#16a085;
+    --bg:#f4f7f9;
+    --text:#2c3e50;
+}
+
+*{box-sizing:border-box;}
+
+body{
+    margin:0;
+    font-family:'Montserrat',sans-serif;
+    background:var(--bg);
+    color:var(--text);
+}
+
+/* HEADER */
+header{
+    background:#fff;
+    padding:20px 40px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    box-shadow:0 2px 10px rgba(0,0,0,0.1);
+}
+
+.logo{
+    font-size:24px;
+    font-weight:600;
+}
+
+nav ul{
+    list-style:none;
+    display:flex;
+    gap:25px;
+    margin:0;
+    padding:0;
+}
+
+nav ul li a{
+    text-decoration:none;
+    color:#333;
+    font-weight:500;
+}
+
+nav ul li a:hover{
+    color:var(--primary);
+}
+
+/* HERO */
+.hero{
+    background:linear-gradient(rgba(0,0,0,0.4),rgba(0,0,0,0.4)),
+    url('images/homepg2.webp') center/cover no-repeat;
+    padding:80px 40px;
+    color:white;
+    text-align:center;
+}
+
+.hero h1{
+    font-size:42px;
+    margin-bottom:10px;
+}
+
+.hero p{
+    font-size:18px;
+    max-width:600px;
+    margin:auto;
+}
+
+/* BOOKING SECTION */
+.booking-section{
+    max-width:1100px;
+    margin:60px auto;
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:40px;
+    padding:0 30px;
+}
+
+/* INFO */
+.booking-info{
+    background:white;
+    padding:40px;
+    border-radius:14px;
+    box-shadow:0 8px 25px rgba(0,0,0,0.08);
+}
+
+.booking-info h2{
+    margin-bottom:20px;
+}
+
+.info-item{
+    margin-bottom:20px;
+    display:flex;
+    gap:15px;
+    align-items:flex-start;
+}
+
+.info-item span{
+    font-size:22px;
+}
+
+/* FORM */
+.booking-form{
+    background:white;
+    padding:40px;
+    border-radius:14px;
+    box-shadow:0 8px 25px rgba(0,0,0,0.08);
+}
+
+.booking-form h2{
+    margin-bottom:20px;
+}
+
+.booking-form input,
+.booking-form select,
+.booking-form textarea{
+    width:100%;
+    padding:12px;
+    margin-bottom:15px;
+    border:1px solid #ccc;
+    border-radius:6px;
+    font-family:inherit;
+}
+
+.booking-form textarea{
+    resize:none;
+    height:120px;
+}
+
+.booking-form button{
+    width:100%;
+    padding:14px;
+    background:var(--primary);
+    color:white;
+    border:none;
+    border-radius:6px;
+    font-size:16px;
+    cursor:pointer;
+}
+
+.booking-form button:hover{
+    background:var(--dark);
+}
+
+/* FOOTER */
+footer{
+    background:#222;
+    color:#aaa;
+    text-align:center;
+    padding:25px;
+    margin-top:60px;
+}
+
+/* RESPONSIVE */
+@media(max-width:900px){
+    .booking-section{
+        grid-template-columns:1fr;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+<header>
+    <div class="logo">Design Sphere</div>
+    <nav>
+        <ul>
+            <li><a href="contacts.html">Contact</a></li>
+            <li><a href="about.html">About</a></li>
+           
+        </ul>
+    </nav>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+    <h1>Book Your Free Consultation</h1>
+    <p>Schedule a meeting with our expert designers and start transforming your space today.</p>
+</section>
+
+<!-- BOOKING -->
+<section class="booking-section">
+
+    <!-- INFO -->
+    <div class="booking-info">
+        <h2>Why Book With Us?</h2>
+
+        <div class="info-item">
+            <span>🏡</span>
+            <p>Expert design solutions for kitchen, bedroom, living room & complete homes.</p>
+        </div>
+
+        <div class="info-item">
+            <span>🕒</span>
+            <p>Flexible appointment timings according to your schedule.</p>
+        </div>
+
+        <div class="info-item">
+            <span>🎨</span>
+            <p>Personalized designs that match your lifestyle and budget.</p>
+        </div>
+
+        <div class="info-item">
+            <span>📍</span>
+            <p>Serving clients across Pakistan with online & on-site consultation.</p>
+        </div>
+    </div>
+
+    <!-- FORM -->
+    <div class="booking-form">
+        <h2>Book Appointment</h2>
+
+        <form>
+            <input type="text" placeholder="Full Name" required>
+            <input type="email" placeholder="Email Address" required>
+            <input type="tel" placeholder="Phone Number" required>
+
+            <select required>
+                <option value="">Select Service</option>
+                <option>Kitchen Design</option>
+                <option>Bedroom Design</option>
+                <option>Living Room Design</option>
+                <option>Complete Home Interior</option>
+            </select>
+
+            <input type="date" required>
+            <input type="time" required>
+
+            <textarea placeholder="Tell us about your project (optional)"></textarea>
+
+            <button type="submit">Confirm Booking</button>
+        </form>
+    </div>
+
+</section>
+
+<!-- FOOTER -->
+<footer>
+    © 2025 Design Sphere. All Rights Reserved.
+</footer>
+
+</body>
+</html>

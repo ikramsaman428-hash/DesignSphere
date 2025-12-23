@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Design Shere - Projects</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root {
+    --primary: #1abc9c;
+    --primary-dark: #16a085;
+    --text-color: #333;
+    --bg-color: #f5f7fa;
+}
+
+body {
+    margin: 0;
+    font-family: 'Montserrat', sans-serif;
+    background: var(--bg-color);
+    color: var(--text-color);
+}
+
+/* Header */
+header {
+    background: #fff;
+    padding: 20px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+header .logo {
+    font-size: 24px;
+    font-weight: 600;
+    color: #2c3e50;
+}
+
+nav ul {
+    list-style: none;
+    display: flex;
+    gap: 25px;
+    margin: 0;
+    padding: 0;
+}
+
+nav ul li a {
+    text-decoration: none;
+    color: var(--text-color);
+    font-weight: 500;
+    transition: 0.3s;
+}
+
+nav ul li a:hover {
+    color: var(--primary);
+}
+
+/* Hero Section */
+.hero {
+    background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)), url('https://images.pexels.com/photos/271639/pexels-photo-271639.jpeg') center/cover no-repeat;
+    height: 50vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 40px;
+    color: #fff;
+}
+
+.hero h1 {
+    font-size: 48px;
+    margin: 0 0 10px 0;
+}
+
+.hero p {
+    font-size: 20px;
+    max-width: 600px;
+}
+
+/* Projects Summary */
+.projects-summary {
+    max-width: 1200px;
+    margin: 40px auto;
+    display: flex;
+    justify-content: space-around;
+    text-align: center;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.summary-card {
+    background: #fff;
+    padding: 20px 30px;
+    border-radius: 12px;
+    box-shadow: 0 6px 15px rgba(0,0,0,0.1);
+    transition: transform 0.3s, box-shadow 0.3s;
+    flex: 1 1 200px;
+}
+
+.summary-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.15);
+}
+
+.summary-card h3 {
+    font-size: 24px;
+    margin-bottom: 10px;
+    color: var(--primary-dark);
+}
+
+.summary-card p {
+    font-size: 16px;
+    color: #555;
+}
+
+/* Projects Section */
+.projects-section {
+    padding: 60px 40px;
+    max-width: 1200px;
+    margin: auto;
+}
+
+.projects-section h2 {
+    text-align: center;
+    margin-bottom: 50px;
+    font-size: 36px;
+    color: var(--primary-dark);
+}
+
+/* Grid */
+.projects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(300px,1fr));
+    gap: 30px;
+}
+
+/* Project Card */
+.project-card {
+    position: relative;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.project-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 25px rgba(0,0,0,0.2);
+}
+
+.project-card img {
+    width: 100%;
+    display: block;
+    height: 220px;
+    object-fit: cover;
+}
+
+.project-info {
+    padding: 20px;
+    background: #fff;
+}
+
+.project-info h3 {
+    margin: 0 0 10px 0;
+    font-size: 22px;
+    color: #2c3e50;
+}
+
+.project-info p {
+    margin: 0;
+    font-size: 15px;
+    color: #555;
+}
+
+/* Category Icons */
+.project-category {
+    position: absolute;
+    top: 15px;
+    left: 15px;
+    background: var(--primary);
+    padding: 10px;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.project-category img {
+    width: 25px;
+    height: 25px;
+}
+
+/* Footer */
+.footer {
+    background: #222;
+    color: #fff;
+    padding: 40px;
+    text-align: center;
+}
+
+.footer p {
+    margin: 10px 0 0 0;
+    font-size: 14px;
+    color: #aaa;
+}
+
+/* Responsive */
+@media(max-width:768px){
+    .hero h1 { font-size: 36px; }
+    .hero p { font-size: 18px; }
+}
+</style>
+</head>
+<body>
+
+<!-- Header -->
+<header>
+    <div class="logo">Design Shere</div>
+    <nav>
+        <ul>
+           
+        </ul>
+    </nav>
+</header>
+
+<!-- Hero Section -->
+<div class="hero">
+    <h1>Our Completed Projects</h1>
+    <p>Professional interior designs completed in Bedrooms, Kitchens, and Living Rooms.</p>
+</div>
+
+<!-- Projects Summary -->
+<section class="projects-summary">
+    <div class="summary-card">
+        <h3>13</h3>
+        <p>Total Projects Completed</p>
+    </div>
+    <div class="summary-card">
+        <h3>5</h3>
+        <p>Bedroom Designs</p>
+    </div>
+    <div class="summary-card">
+        <h3></h3>
+        <p>Kitchen Designs</p>
+    </div>
+    <div class="summary-card">
+        <h3>5</h3>
+        <p>Living Room Designs</p>
+    </div>
+</section>
+
+<!-- Projects Section -->
+<section class="projects-section" id="projects">
+    <h2>Project Gallery</h2>
+    <div class="projects-grid">
+
+        <!-- Bedroom Project -->
+        <div class="project-card">
+            <div class="project-category">
+                <img src="https://img.icons8.com/ios-filled/50/ffffff/bed.png" alt="Bedroom Icon"/>
+            </div>
+            <img src="images/projetbedroom.jpg" alt="Bedroom Project">
+            <div class="project-info">
+                <h3>Luxury Bedroom</h3>
+                <p>Modern bedroom design with cozy ambiance and elegant furniture. Completed project.</p>
+            </div>
+        </div>
+
+        <!-- Kitchen Project -->
+        <div class="project-card">
+            <div class="project-category">
+                <img src="https://img.icons8.com/ios-filled/50/ffffff/kitchen.png" alt="Kitchen Icon"/>
+            </div>
+            <img src="images/projectkitchen.jpg" alt="Kitchen Project">
+            <div class="project-info">
+                <h3>Modern Kitchen</h3>
+                <p>Functional kitchen with sleek cabinets, stylish design and premium finishes. Completed project.</p>
+            </div>
+        </div>
+
+        <!-- Living Room Project -->
+        <div class="project-card">
+            <div class="project-category">
+                <img src="https://img.icons8.com/ios-filled/50/ffffff/living-room.png" alt="Living Room Icon"/>
+            </div>
+            <img src="images/projectlivingroom.jpg" alt="Living Room Project">
+            <div class="project-info">
+                <h3>Elegant Living Room</h3>
+                <p>Stylish living room with modern furniture, open space and vibrant decor. Completed project.</p>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<!-- Footer -->
+<div class="footer">
+    <p>© 2025 Design Shere. All rights reserved.</p>
+</div>
+
+</body>
+</html>

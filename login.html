@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Design Shere | Client Login</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600&display=swap');
+
+:root{
+    --primary:#1abc9c;
+    --primary-dark:#16a085;
+}
+
+*{ box-sizing:border-box; }
+
+body{
+    margin:0;
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-family:'Montserrat',sans-serif;
+    background:url('https://images.pexels.com/photos/1571460/pexels-photo-1571460.jpeg') center/cover no-repeat;
+    position:relative;
+}
+
+body::before{
+    content:"";
+    position:absolute;
+    inset:0;
+    background:rgba(255,255,255,0.2);
+}
+
+.login-box{
+    position:relative;
+    background:#fff;
+    width:100%;
+    max-width:420px;
+    padding:45px 40px;
+    border-radius:16px;
+    box-shadow:0 10px 30px rgba(0,0,0,0.15);
+    text-align:center;
+}
+
+.login-box h1{
+    margin-bottom:10px;
+}
+
+.login-box p{
+    margin-bottom:30px;
+    color:#666;
+    font-size:14px;
+}
+
+.login-box input{
+    width:100%;
+    padding:14px;
+    margin:10px 0;
+    border-radius:12px;
+    border:1px solid #ccc;
+    font-size:15px;
+}
+
+.login-box input:focus{
+    border-color:var(--primary);
+    outline:none;
+}
+
+/* Password toggle */
+.password-box{
+    position:relative;
+}
+
+.toggle{
+    position:absolute;
+    right:15px;
+    top:50%;
+    transform:translateY(-50%);
+    cursor:pointer;
+    font-size:14px;
+    color:#777;
+}
+
+/* Button */
+.login-btn{
+    width:100%;
+    padding:14px;
+    margin-top:18px;
+    border:none;
+    border-radius:12px;
+    background:var(--primary);
+    color:#fff;
+    font-size:16px;
+    font-weight:600;
+    cursor:pointer;
+}
+
+.login-btn:hover{
+    background:var(--primary-dark);
+}
+
+.links{
+    margin-top:20px;
+    display:flex;
+    justify-content:space-between;
+}
+
+.links a{
+    color:var(--primary);
+    text-decoration:none;
+    font-size:14px;
+}
+
+.links a:hover{
+    text-decoration:underline;
+}
+
+@media(max-width:500px){
+    .login-box{
+        padding:35px 25px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="login-box">
+    <h1>Client Login</h1>
+    <p>Login to continue to Design Shere</p>
+
+    <form onsubmit="clientLogin(event)" autocomplete="off">
+
+        <!-- Email or Username -->
+        <input 
+            type="text" 
+            id="clientUser" 
+            placeholder="Email or Username"
+            required>
+
+        <!-- Password -->
+        <div class="password-box">
+            <input 
+                type="password" 
+                id="clientPass" 
+                placeholder="Password"
+                required>
+            <span class="toggle" onclick="togglePassword()">Show</span>
+        </div>
+
+        <button class="login-btn" type="submit">Login</button>
+    </form>
+
+    <div class="links">
+        <a href="forgot password.html">Forgot Password?</a>
+        <a href="signup.html">Create Account</a>
+    </div>
+</div>
+
+<script>
+function togglePassword(){
+    const pass = document.getElementById("clientPass");
+    const toggle = document.querySelector(".toggle");
+
+    if(pass.type === "password"){
+        pass.type = "text";
+        toggle.innerText = "Hide";
+    }else{
+        pass.type = "password";
+        toggle.innerText = "Show";
+    }
+}
+
+function clientLogin(e){
+    e.preventDefault();
+
+    // Demo Client Credentials
+    const clientUser = "client@gmail.com";
+    const clientPass = "12345";
+
+    const user = document.getElementById("clientUser").value;
+    const pass = document.getElementById("clientPass").value;
+
+    if(user === clientUser && pass === clientPass){
+        alert("Login Successful!");
+        window.location.href = "index.html";
+    }else{
+        alert("Invalid Email / Username or Password");
+    }
+}
+</script>
+
+</body>
+</html>

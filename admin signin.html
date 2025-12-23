@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Admin Auth | Design Sphere</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body{
+    font-family: Arial, sans-serif;
+    margin:0;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background: url('https://images.pexels.com/photos/1571460/pexels-photo-1571460.jpeg') center/cover no-repeat;
+    background-size: cover;
+    position: relative;
+}
+
+body::before{
+    content:"";
+    position:absolute;
+    inset:0;
+    background: rgba(255,255,255,0.2); /* overlay to make form visible */
+}
+
+.container{
+    position: relative; /* make it above overlay */
+    background:#fff;
+    width:360px;
+    padding:30px;
+    border-radius:12px;
+    box-shadow:0 10px 25px rgba(0,0,0,0.2);
+    z-index: 1;
+}
+
+h2{
+    text-align:center;
+    margin-bottom:20px;
+    color:#2c3e50;
+}
+
+input{
+    width:100%;
+    padding:10px;
+    margin:8px 0;
+    border:1px solid #ccc;
+    border-radius:6px;
+}
+
+button{
+    width:100%;
+    padding:12px;
+    background:#54c4ad;
+    border:none;
+    color:#fff;
+    font-size:16px;
+    border-radius:6px;
+    cursor:pointer;
+    margin-top:10px;
+}
+
+button:hover{
+    background:#16a085;
+}
+
+.link{
+    text-align:center;
+    margin-top:12px;
+    font-size:14px;
+}
+
+.link a{
+    color:#1abc9c;
+    cursor:pointer;
+    text-decoration:none;
+    font-weight:bold;
+}
+
+.form{
+    display:none;
+}
+
+.form.active{
+    display:block;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- SIGN UP -->
+    <div id="signup" class="form active">
+        <h2>Admin Sign Up</h2>
+        <input type="text" placeholder="First Name">
+        <input type="text" placeholder="Last Name">
+        <input type="email" placeholder="Email">
+        <input type="password" placeholder="Password">
+        <button>Create Account</button>
+
+        <div class="link">
+            Already have account?
+            <a onclick="showLogin()">Login</a>
+        </div>
+    </div>
+
+    <!-- LOGIN -->
+    <div id="login" class="form">
+        <h2>Admin Login</h2>
+        <input type="email" placeholder="Email">
+        <input type="password" placeholder="Password">
+        <button>Login</button>
+
+        <div class="link">
+            <a onclick="showForgot()">Forgot Password?</a><br><br>
+            Don’t have account?
+            <a onclick="showSignup()">Sign Up</a>
+        </div>
+    </div>
+
+    <!-- FORGOT PASSWORD -->
+    <div id="forgot" class="form">
+        <h2>Reset Password</h2>
+        <input type="email" placeholder="Email">
+        <input type="password" placeholder="New Password">
+        <button>Reset Password</button>
+
+        <div class="link">
+            Back to
+            <a onclick="showLogin()">Login</a>
+        </div>
+    </div>
+
+</div>
+
+<script>
+function showSignup(){
+    document.getElementById("signup").classList.add("active");
+    document.getElementById("login").classList.remove("active");
+    document.getElementById("forgot").classList.remove("active");
+}
+
+function showLogin(){
+    document.getElementById("signup").classList.remove("active");
+    document.getElementById("login").classList.add("active");
+    document.getElementById("forgot").classList.remove("active");
+}
+
+function showForgot(){
+    document.getElementById("signup").classList.remove("active");
+    document.getElementById("login").classList.remove("active");
+    document.getElementById("forgot").classList.add("active");
+}
+</script>
+
+</body>
+</html>
